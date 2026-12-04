@@ -197,8 +197,9 @@ reduced-motion)."
       a merge, admins included), so deploys are no longer manual: never
       `npx wrangler deploy` by hand. deploy-alert.yml opens an issue if a
       build of `main` fails or never reports.
-- [ ] `www.fulus.sa/*` → `https://fulus.sa/$1` (301) bulk redirect still live
-  (configured at the Cloudflare dashboard, not `_redirects`).
+- [ ] `www.fulus.sa/privacy`, `/terms` and `/delete-account` each answer 200
+  with no `Location` header: www must never redirect to the apex, because
+  installed Android builds claim every `fulus.sa` path (README, "www").
 - [ ] `.well-known/*` deployed byte-identical: `node tools/check_wellknown.mjs`
   green, and `curl -s https://fulus.sa/.well-known/apple-app-site-association`
   serves the JSON. (LAW: never edit these files here — source of truth is the

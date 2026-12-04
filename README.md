@@ -102,12 +102,14 @@ whitelist in sync with the app's route table. To update:
 4. After it merges, copy the updated file(s) here in a PR; merging it deploys
    them.
 
-## www redirect
+## www
 
-`www.fulus.sa` → `fulus.sa` is configured at the Cloudflare dashboard level
-(Bulk Redirects / zone rule that 301s `www.fulus.sa/*` to
-`https://fulus.sa/$1`), not in a `_redirects` file — Cloudflare's validator
-(code 10021) rejects host-based redirects there.
+`www.fulus.sa` serves the pages itself (the `www.fulus.sa` custom domain in
+`wrangler.jsonc`) and must never redirect to `fulus.sa`: installed Android
+builds of the app claim every `fulus.sa` path (the app repo's
+`android/app/src/main/AndroidManifest.xml:54-61`), so a redirect to the apex
+reopens the app instead of the page. The app links to `www.fulus.sa` for that
+reason (from 1.3.8).
 
 ## Launch & backlog
 
