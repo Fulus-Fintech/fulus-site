@@ -36,7 +36,7 @@ without all of them (spec §5).
 > analytics ship first-party through `POST /e` in `src/worker.ts`, and
 > `privacy.html` promises no trackers belonging to other companies — never
 > paste a third-party beacon into `index.html`. Still-true items — the www
-> redirect check, the FK Grotesk licence call, RUM monitoring — carry forward.
+> check (www serves the pages, never redirects), the FK Grotesk licence call, RUM monitoring — carry forward.
 
 ## 1. Launch gates (spec §10 ops gates — all pre-launch)
 
@@ -68,8 +68,9 @@ without all of them (spec §5).
 
 ## 2. Post-launch
 
-- [ ] Verify the Cloudflare Bulk Redirect `www.fulus.sa/*` →
-  `https://fulus.sa/$1` (301) is live.
+- [ ] Keep `www.fulus.sa` serving the pages itself: never add a redirect from
+  www to the apex (installed Android builds claim every `fulus.sa` path, and
+  the app links to `www`; README, "www").
 - [ ] Cancel the Framer Mini subscription if still active.
 - [ ] **FK Grotesk license → Latin display swap.** If a license is purchased:
   change the Latin-display `font-family` custom property in

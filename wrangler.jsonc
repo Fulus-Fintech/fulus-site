@@ -10,8 +10,9 @@
   // moved to Cloudflare nameservers, which left both hostnames without an
   // origin; a custom domain makes Cloudflare itself serve the site, so no
   // origin exists to go down. www is attached rather than left pointing at
-  // Framer — canonicalising it to the apex stays a zone-level 301 (Bulk
-  // Redirect), the mechanism this project chose for it in May.
+  // Framer. www serves the pages itself and must never redirect to the apex:
+  // installed Android builds of the app claim every fulus.sa path, and the
+  // app links to www (README, "www").
   // Kept on so the site always has a reachable URL that does not depend on the
   // zone — the review link, and the fallback if a domain change goes wrong.
   "workers_dev": true,
