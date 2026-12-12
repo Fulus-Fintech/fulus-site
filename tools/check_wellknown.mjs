@@ -53,9 +53,18 @@ try {
     if (entry.target?.package_name !== 'com.fulus.fintech') {
       failures.push(`assetlinks: package_name must be "com.fulus.fintech", got ${JSON.stringify(entry.target?.package_name)}`);
     }
-    const fp = entry.target?.sha256_cert_fingerprints?.[0];
-    if (typeof fp !== 'string' || !fp.startsWith('63:E3')) {
-      failures.push(`assetlinks: first sha256_cert_fingerprint must start with "63:E3", got ${JSON.stringify(fp)}`);
+    // Play App Signing: installs from Play carry Google's app signing key, so
+    // App Links verify only against it (Play Console -> App integrity -> App
+    // signing). The second entry is our upload key, for release builds
+    // installed outside Play. Until 2026-12-12 the file named a key Play
+    // never used (63:E3...), and App Links failed for every Play install.
+    const expected = [
+      '03:44:47:27:14:C4:18:85:69:14:95:F8:E0:34:F6:AA:50:E2:16:83:33:E8:C7:90:94:29:DD:94:24:9B:17:4A',
+      '1E:2C:11:22:61:D8:BA:2F:17:BB:B2:D5:78:07:BE:F3:0C:90:09:27:E1:03:03:C3:AE:B2:B9:59:9F:DB:F5:FA',
+    ];
+    const fps = entry.target?.sha256_cert_fingerprints;
+    if (JSON.stringify(fps) !== JSON.stringify(expected)) {
+      failures.push(`assetlinks: sha256_cert_fingerprints must be exactly [Play app signing key, upload key] ${JSON.stringify(expected)}, got ${JSON.stringify(fps)}`);
     }
   }
 } catch (e) {
